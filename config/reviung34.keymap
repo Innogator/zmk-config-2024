@@ -8,12 +8,12 @@
 #include <dt-bindings/zmk/keys.h>
 
 #define DEFAULT 0
-#define NAV 1
-#define SYM 2
+#define SYM 1
+#define NAV 2
 #define NUM 3
 #define FUN 4
 
-&mt {        
+&mt {
     #binding-cells = <2>;
     tapping-term-ms = <220>;
     quick-tap-ms = <125>;
@@ -21,9 +21,7 @@
     bindings = <&kp>, <&kp>;
 };
 
-&caps_word {
-    continue-list = <UNDERSCORE MINUS BSPC>;
-};
+&caps_word { continue-list = <UNDERSCORE MINUS BSPC>; };
 
 / {
     chosen {
@@ -38,18 +36,18 @@
 };
 
 / {
-
     macros {
         // sometimes my device thinks a modifier is being held down
         // pressing all modifiers fixes it.
+
         unstick: unstick {
-                label = "ZM_unstick";
-                compatible = "zmk,behavior-macro";
-                #binding-cells = <0>;
-                bindings
-                        = <&kp LSHIFT &kp RSHIFT &kp LCTRL &kp RCTRL &kp LALT &kp RALT &kp LGUI &kp RGUI>;
+            label = "ZM_unstick";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LSHIFT &kp RSHIFT &kp LCTRL &kp RCTRL &kp LALT &kp RALT &kp LGUI &kp RGUI>;
         };
     };
+
     combos {
         compatible = "zmk,combos";
 
@@ -116,10 +114,10 @@
         base {
             display-name = "Base";
             bindings = <
-&kp Q        &kp W       &kp E        &kp R        &kp T            &kp Y         &kp U         &kp I        &kp O       &kp P
-&mt LGUI A   &mt LALT S  &mt LCTRL D  &mt LSHFT F  &kp G            &kp H         &mt RSHFT J   &mt RCTRL K  &mt RALT L  &mt RGUI SEMI
-&kp Z        &kp X       &kp C        &kp V        &kp B            &kp N         &kp M         &kp COMMA    &kp DOT     &kp SLASH
-                                      &lt NAV TAB  &lt SYM RET      &lt NUM SPACE &lt FUN BSPC
+&kp Q       &kp W       &kp E        &kp R        &kp T          &kp Y          &kp U         &kp I        &kp O       &kp P
+&mt LGUI A  &mt LALT S  &mt LCTRL D  &mt LSHFT F  &kp G          &kp H          &mt RSHFT J   &mt RCTRL K  &mt RALT L  &mt RGUI SEMI
+&kp Z       &kp X       &kp C        &kp V        &kp B          &kp N          &kp M         &kp COMMA    &kp DOT     &kp SLASH
+                                     &lt NAV TAB  &lt SYM RET    &lt NUM SPACE  &lt FUN BSPC
             >;
         };
 
@@ -128,22 +126,7 @@
         // |         |         |          |         |     |   |  -  |    =    |          |    '    |    "    |
         // |   c-z   |   c-x   |   c-c    |   c-v   |     |   |  _  |    +    |          |    |    |    \    |
         //                                |         |     |   |     |   DEL   |
-
-        nav {
-            display-name = "Navigation";
-            bindings = <
-&trans     &trans     &trans     &trans     &trans    &kp HOME  &kp LBRC  &kp RBRC  &kp LPAR   &kp RPAR
-&trans     &trans     &trans     &trans     &trans    &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT  &kp END
-&kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &trans    &kp END   &kp LBKT  &kp RBKT  &kp LT     &kp GT
-                        &trans  &trans    &kp SPACE &kp DEL
-            >;
-        };
-
-        // ---------------------------------------------------------------------------------------------------
-        // |    1    |    2    |     3    |    4    |  5  |   |  6  |    7    |    8     |    9    |    0    |
-        // |         |         |          |         |     |   |     |    4    |    5     |    6    |         |
-        // |         |         |          |         |     |   |     |    1    |    2     |    3    |         |
-        //                                |         |     |   |  0  |         |
+		
         sym {
             display-name = "Symbol";
             bindings = <
@@ -159,6 +142,23 @@
         // |         |         |          |         |      |   | Left |  Down   |    Up    |  Right  |   End   |
         // |         |         |          |         |      |   | End  |    [    |     ]    |    <    |     >   |
         //                                |         |      |   |      |   Bspc  |
+
+		
+        nav {
+            display-name = "Navigation";
+            bindings = <
+&trans     &trans     &trans     &trans     &kp PAGE_UP      &kp HOME   &kp LBRC  &kp RBRC  &kp LPAR   &kp RPAR
+&trans     &trans     &trans     &trans     &trans           &kp LEFT   &kp DOWN  &kp UP    &kp RIGHT  &kp END
+&kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &kp PAGE_DOWN    &kp END    &kp LBKT  &kp RBKT  &kp LT     &kp GT
+                                 &trans     &trans           &kp SPACE  &kp DEL
+            >;
+        };
+
+        // ---------------------------------------------------------------------------------------------------
+        // |    1    |    2    |     3    |    4    |  5  |   |  6  |    7    |    8     |    9    |    0    |
+        // |         |         |          |         |     |   |     |    4    |    5     |    6    |         |
+        // |         |         |          |         |     |   |     |    1    |    2     |    3    |         |
+        //                                |         |     |   |  0  |         |
 
         num {
             display-name = "Number";
@@ -179,9 +179,18 @@
         func {
             display-name = "Function";
             bindings = <
-&unstick  &trans  &trans  &trans  &trans    &kp PSCRN  &kp F1  &kp F2   &kp F3   &kp F4
-&trans    &trans  &trans  &trans  &trans    &trans     &kp F5  &kp F6   &kp F7   &kp F8
-&trans    &trans  &trans  &trans  &trans    &kp C_MUTE &kp F9  &kp F10  &kp F11  &kp F12
+&unstick  &trans  &trans  &trans  &trans    &kp PSCRN   &kp F1  &kp F2   &kp F3   &kp F4
+&trans    &trans  &trans  &trans  &trans    &trans      &kp F5  &kp F6   &kp F7   &kp F8
+&trans    &trans  &trans  &trans  &trans    &kp C_MUTE  &kp F9  &kp F10  &kp F11  &kp F12
+                          &trans  &trans    &trans      &trans
+            >;
+        };
+
+        layer_5 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
                         &trans  &trans    &trans  &trans
             >;
         };
